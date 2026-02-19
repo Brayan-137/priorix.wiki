@@ -104,17 +104,71 @@ Considerando que los estudiantes utilizan distintos dispositivos a lo largo de s
 
 En conjunto, la priorización de atributos como la usabilidad, la fiabilidad, la mantenibilidad, el rendimiento, la disponibilidad y la portabilidad busca transformar la aplicación de una simple agenda en un asistente personal robusto. Al equilibrar una interfaz intuitiva con un motor de planificación eficiente y un sistema de gamificación en constante evolución, el proyecto no solo contribuye a resolver el problema logístico de las entregas académicas, sino que también ayuda a reducir la carga cognitiva y el estrés asociados a la vida universitaria.
 
-
+---
 
 ## Diseño de Software
-- Principios SOLID aplicados (mínimo 3)
-- Patrones de diseño utilizados (mínimo 2)
-- Justificación de cada elección
-- Diagrama de clases UML (enlace o imagen)
-- Diagramas de casos de uso o secuencia
 
-Se podría implementar factory method para los diferentes tipos de actividades
-Se podría implementar observer para aplicar los cambios en la configuración
+* _**Principios SOLID aplicados (mínimo 3)**_
+* _**Patrones de diseño utilizados (mínimo 2)**_
+* _**Justificación de cada elección**_
+* _**Diagrama de clases UML (enlace o imagen)**_
+* _**Diagramas de casos de uso o secuencia**_
+
+## 4. Patrones de diseño utilizados
+
+### 4.1. Singleton
+
+El sistema incorpora un componente de gamificación representado mediante una mascota virtual, la cual debe mantenerse consistente y accesible desde distintos módulos de la aplicación, como el modo de concentración, el calendario o el sistema de estadísticas.
+
+Con el fin de garantizar que la información asociada a la experiencia, nivel o progreso de dicha mascota se conserve de manera íntegra, se requiere que exista una única instancia encargada de gestionar su estado dentro de todo el sistema. En este sentido, la implementación del patrón Singleton permite centralizar esta responsabilidad en un único objeto administrador, evitando la creación de múltiples copias que puedan generar inconsistencias o conflictos en los datos compartidos entre módulos.
+
+---
+
+### 4.2. Strategy
+
+Dado que los estudiantes presentan distintos estilos y preferencias al momento de abordar sus actividades académicas, resulta necesario que el sistema de planificación automática pueda adaptarse a diversas formas de organización del trabajo. Por ejemplo, algunos usuarios pueden optar por priorizar las tareas más urgentes o complejas, mientras que otros pueden preferir distribuir equitativamente su carga de trabajo a lo largo del tiempo disponible.
+
+Para responder a esta variabilidad, se propone la implementación del patrón Strategy, el cual permite definir diferentes algoritmos de planificación y seleccionar dinámicamente aquel que mejor se ajuste a las preferencias del usuario. De esta manera, el sistema puede modificar su lógica de auto-planificación sin afectar los componentes encargados de ejecutar dicha funcionalidad, favoreciendo así la flexibilidad y escalabilidad del proceso de organización del tiempo.
+
+---
+
+### 4.3. Observer
+
+Durante el uso de la aplicación, ciertas acciones realizadas por el usuario pueden generar múltiples efectos dentro del sistema. Por ejemplo, al marcar una tarea como completada, se requiere actualizar los indicadores visuales de progreso, incrementar la experiencia de la mascota virtual y verificar la continuidad de la racha de cumplimiento de actividades.
+
+En este contexto, la implementación del patrón Observer permite que los distintos módulos interesados en estos cambios reaccionen de forma independiente ante la modificación del estado de una tarea. Así, el componente encargado de gestionar las tareas no necesita conocer directamente a los módulos de estadísticas o gamificación, sino que simplemente notifica el cambio ocurrido, permitiendo que los demás elementos suscritos respondan de manera desacoplada. Esto contribuye a mantener una arquitectura más modular y alineada con el principio de responsabilidad única.
+
+---
+
+### 4.4. Factory Method
+
+---
+
+## 5. Aplicación de Principios SOLID en el Sistema
+
+### 5.1. Principio de Responsabilidad Única (SRP)
+
+Dentro del sistema, cada componente ha sido diseñado para cumplir con una única función claramente definida. Por ejemplo, la lógica encargada de gestionar la creación de actividades académicas se encuentra separada de aquella que administra su planificación o seguimiento. Esto permite que cambios en la forma en que se construyen o configuran dichas actividades no impacten directamente otros módulos relacionados con su ejecución o visualización.
+
+De igual manera, la gestión del progreso asociado a elementos de gamificación se concentra en un único componente responsable de mantener su estado, evitando que múltiples partes del sistema manipulen esta información de manera independiente.
+
+---
+
+### 5.2. Principio de Abierto/Cerrado (OCP)
+
+El sistema ha sido estructurado de manera que sus funcionalidades puedan ampliarse sin necesidad de modificar el comportamiento previamente implementado. En este sentido, es posible incorporar nuevos tipos de actividades académicas o nuevas formas de organizar el tiempo de trabajo sin alterar los módulos existentes.
+
+Esta característica resulta especialmente relevante en el motor de planificación automática, el cual puede adaptarse a distintas metodologías de organización del tiempo en función de las preferencias del usuario, permitiendo así la evolución del sistema sin comprometer su estabilidad.
+
+---
+
+### 5.3. Principio de Inversión de Dependencias (DIP)
+
+Los componentes principales del sistema dependen de abstracciones que definen comportamientos generales, en lugar de depender directamente de implementaciones específicas. Esto se evidencia en el funcionamiento del planificador de actividades, cuya lógica se apoya en interfaces que representan distintas estrategias de organización del tiempo.
+
+Como resultado, la incorporación de nuevas formas de planificación no requiere modificar el funcionamiento interno del planificador, sino únicamente proporcionar una nueva implementación que cumpla con el comportamiento esperado.
+
+---
 
 ## Implementación
 Describe cómo está estructurado el código. Incluye enlaces a las clases principales donde se aplican los patrones o principios.
