@@ -141,6 +141,7 @@ En este contexto, la implementación del patrón Observer permite que los distin
 ---
 
 ### 4.4. Factory Method
+ La aplicación maneja múltiples tipos de actividades: tareas simples, proyectos, actividades fijas, sesiones de trabajo generadas automáticamente, eventos de calendario. Todas comparten atributos comunes como título, prioridad y etiquetas, pero se construyen y comportan de forma diferente. Factory Method permite crear estos objetos sin que el código cliente conozca la clase concreta, facilitando agregar nuevos tipos de actividad en el futuro sin modificar la lógica existente, lo que además cumple con OCP.
 
 ---
 
