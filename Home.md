@@ -4,7 +4,7 @@
 
 La vida universitaria suele implicar la acumulación de trabajos y entregas en fechas cercanas, lo que dificulta una adecuada gestión del tiempo y puede afectar el rendimiento académico y el bienestar de los estudiantes. Este proyecto busca abordar esta problemática mediante una aplicación que simplifique la planificación y organización del tiempo destinado a tareas académicas, permitiendo distribuir de manera más eficiente las cargas de trabajo, así como incentivar una constancia en el seguimiento de estos horarios.
 
-_**[Incrustar aquí el enlace al video o recurso creativo que explica el problema (puede ser una historia, sketch, animación, etc.).]**_
+[Ver video ilustrativo de la problemática objetivo.](https://youtube.com/shorts/tAdiVAWbGZE?si=CvS60jZ6_VirIGKn)
 
 Con el fin de cumplir este objetivo, se han identificado y planteado los siguientes requerimientos funcionales:
 
@@ -222,4 +222,9 @@ Adicionalmente, esta distribución clara de responsabilidades también tiene un 
 En conjunto, estas decisiones permiten que el sistema mantenga una estructura donde se priorizan atributos de calidad como la mantenibilidad, la fiabilidad y la usabilidad, apoyándose en una alta cohesión interna de las clases y un bajo nivel de acoplamiento entre los distintos módulos, facilitando su mantenimiento, reduciendo la posibilidad de errores derivados de interacciones complejas y permitiendo su evolución sin comprometer su funcionamiento general.
 
 # 7. Créditos y Roles
-Indica los integrantes del equipo y sus contribuciones principales.
+* Yuly Dayana Rodriguez Salcedo - Prototipado en Figma y Elaboración Video respecto a la Problemática
+* Juan David Sanchez Roldan - Documentación y Diseño de Diagrama UML de Casos de Uso
+* Brayan Presiga Sepulveda - Documentación y Diseño de Diagrama UML de Clases
+
+
+
