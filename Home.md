@@ -126,9 +126,15 @@ Con el fin de garantizar que la información asociada a la experiencia, nivel o 
 
 ### 4.2. Strategy
 
-Dado que los estudiantes presentan distintos estilos y preferencias al momento de abordar sus actividades académicas, resulta necesario que el sistema de planificación automática pueda adaptarse a diversas formas de organización del trabajo. Por ejemplo, algunos usuarios pueden optar por priorizar las tareas más urgentes o complejas, mientras que otros pueden preferir distribuir equitativamente su carga de trabajo a lo largo del tiempo disponible.
+Debido a la necesidad de adaptar el comportamiento del sistema a distintas preferencias de organización del tiempo y formas de visualización del progreso, se implementa el patrón Strategy con el fin de encapsular algoritmos que comparten un mismo propósito, pero difieren en su lógica interna.
 
-Para responder a esta variabilidad, se propone la implementación del patrón Strategy, el cual permite definir diferentes algoritmos de planificación y seleccionar dinámicamente aquel que mejor se ajuste a las preferencias del usuario. De esta manera, el sistema puede modificar su lógica de auto-planificación sin afectar los componentes encargados de ejecutar dicha funcionalidad, favoreciendo así la flexibilidad y escalabilidad del proceso de organización del tiempo.
+Este patrón se utiliza en el motor de planificación automática para permitir la aplicación de distintos criterios de organización de las actividades académicas, tales como la priorización por urgencia, la distribución uniforme de la carga de trabajo o la adaptación a la disponibilidad del usuario. De esta manera, es posible modificar dinámicamente la lógica de planificación sin afectar los componentes responsables de ejecutar este proceso.
+
+Asimismo, el patrón Strategy se emplea en la generación de histogramas de progreso, permitiendo calcular y representar diferentes métricas asociadas al desempeño diario del usuario, como el porcentaje de actividades completadas, la experiencia obtenida o la continuidad de la racha de cumplimiento.
+
+De forma similar, este enfoque permite implementar diversas técnicas de gestión del tiempo dentro del modo de concentración, tales como Pomodoro, Deep Work o Tabata, las cuales comparten un mismo objetivo pero presentan variaciones en la distribución de los periodos de trabajo y descanso.
+
+En conjunto, la utilización de este patrón favorece la extensibilidad del sistema, ya que posibilita la incorporación de nuevas estrategias de planificación, visualización o temporización sin requerir modificaciones en los módulos que dependen de estas funcionalidades.
 
 ---
 
@@ -141,7 +147,10 @@ En este contexto, la implementación del patrón Observer permite que los distin
 ---
 
 ### 4.4. Factory Method
- La aplicación maneja múltiples tipos de actividades: tareas simples, proyectos, actividades fijas, sesiones de trabajo generadas automáticamente, eventos de calendario. Todas comparten atributos comunes como título, prioridad y etiquetas, pero se construyen y comportan de forma diferente. Factory Method permite crear estos objetos sin que el código cliente conozca la clase concreta, facilitando agregar nuevos tipos de actividad en el futuro sin modificar la lógica existente, lo que además cumple con OCP.
+
+La aplicación permite representar la información del calendario mediante diferentes estilos de visualización, tales como la vista diaria, semanal o mensual, así como distintos formatos de presentación, como el modo detallado o el modo de lista.
+
+Con el fin de desacoplar el proceso de creación de estos componentes visuales de su utilización dentro del sistema, se implementa el patrón Factory Method. Este permite delegar la responsabilidad de instanciación a subclases especializadas encargadas de generar el tipo de vista requerido en cada contexto, facilitando así la incorporación de nuevos estilos de visualización sin modificar la lógica principal de la aplicación.
 
 ---
 
@@ -149,25 +158,25 @@ En este contexto, la implementación del patrón Observer permite que los distin
 
 ### 5.1. Principio de Responsabilidad Única (SRP)
 
-Dentro del sistema, cada componente ha sido diseñado para cumplir con una única función claramente definida. Por ejemplo, la lógica encargada de gestionar la creación de actividades académicas se encuentra separada de aquella que administra su planificación o seguimiento. Esto permite que cambios en la forma en que se construyen o configuran dichas actividades no impacten directamente otros módulos relacionados con su ejecución o visualización.
+Dentro del sistema, cada componente ha sido diseñado para cumplir con una única función claramente definida. Por ejemplo, la lógica encargada de gestionar la creación y el estado de las actividades académicas se encuentra separada de aquella que administra su planificación, seguimiento o representación gráfica. Esto permite que cambios en la forma en que se construyen o configuran dichas actividades no impacten directamente otros módulos relacionados con su ejecución o visualización.
 
-De igual manera, la gestión del progreso asociado a elementos de gamificación se concentra en un único componente responsable de mantener su estado, evitando que múltiples partes del sistema manipulen esta información de manera independiente.
+De igual manera, la gestión del progreso asociado a los elementos de gamificación se concentra en un único componente responsable de mantener su estado, mientras que el cálculo de estadísticas o la actualización de indicadores visuales se delega a módulos independientes que reaccionan ante los cambios en el sistema. Esta separación de responsabilidades facilita el mantenimiento del código y reduce el acoplamiento entre los distintos componentes.
 
 ---
 
 ### 5.2. Principio de Abierto/Cerrado (OCP)
 
-El sistema ha sido estructurado de manera que sus funcionalidades puedan ampliarse sin necesidad de modificar el comportamiento previamente implementado. En este sentido, es posible incorporar nuevos tipos de actividades académicas o nuevas formas de organizar el tiempo de trabajo sin alterar los módulos existentes.
+El sistema ha sido estructurado de manera que sus funcionalidades puedan ampliarse sin necesidad de modificar el comportamiento previamente implementado. En este sentido, es posible incorporar nuevos criterios de planificación automática, nuevas métricas de seguimiento o nuevas técnicas de gestión del tiempo sin alterar los módulos existentes que utilizan estas funcionalidades.
 
-Esta característica resulta especialmente relevante en el motor de planificación automática, el cual puede adaptarse a distintas metodologías de organización del tiempo en función de las preferencias del usuario, permitiendo así la evolución del sistema sin comprometer su estabilidad.
+Esta característica resulta especialmente relevante en el motor de planificación automática, el generador de estadísticas y el modo de concentración, los cuales han sido diseñados para trabajar con diferentes estrategias intercambiables. De esta manera, el sistema puede adaptarse a nuevas metodologías de organización del tiempo o formas de visualización del progreso mediante la incorporación de nuevas implementaciones, manteniendo intacta la lógica principal que coordina su funcionamiento.
 
 ---
 
 ### 5.3. Principio de Inversión de Dependencias (DIP)
 
-Los componentes principales del sistema dependen de abstracciones que definen comportamientos generales, en lugar de depender directamente de implementaciones específicas. Esto se evidencia en el funcionamiento del planificador de actividades, cuya lógica se apoya en interfaces que representan distintas estrategias de organización del tiempo.
+Los componentes principales del sistema dependen de abstracciones que definen comportamientos generales, en lugar de depender directamente de implementaciones específicas. Esto se evidencia en el funcionamiento del planificador de actividades, el generador de histogramas y el temporizador del modo de concentración, cuya lógica se apoya en contratos que representan distintas estrategias de organización, cálculo o temporización.
 
-Como resultado, la incorporación de nuevas formas de planificación no requiere modificar el funcionamiento interno del planificador, sino únicamente proporcionar una nueva implementación que cumpla con el comportamiento esperado.
+Como resultado, la incorporación de nuevas formas de planificación del tiempo, cálculo de métricas de progreso o gestión de intervalos de trabajo y descanso no requiere modificar el funcionamiento interno de estos componentes, sino únicamente proporcionar una nueva implementación que cumpla con el comportamiento esperado. Este enfoque favorece la flexibilidad del sistema y facilita su evolución ante nuevos requerimientos funcionales.
 
 ---
 
