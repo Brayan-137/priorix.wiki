@@ -4,6 +4,8 @@
 
 La vida universitaria suele implicar la acumulación de trabajos y entregas en fechas cercanas, lo que dificulta una adecuada gestión del tiempo y puede afectar el rendimiento académico y el bienestar de los estudiantes. Este proyecto busca abordar esta problemática mediante una aplicación que simplifique la planificación y organización del tiempo destinado a tareas académicas, permitiendo distribuir de manera más eficiente las cargas de trabajo, así como incentivar una constancia en el seguimiento de estos horarios.
 
+_**[Incrustar aquí el enlace al video o recurso creativo que explica el problema (puede ser una historia, sketch, animación, etc.).]**_
+
 Con el fin de cumplir este objetivo, se han identificado y planteado los siguientes requerimientos funcionales:
 
 ---
@@ -53,8 +55,6 @@ Con el fin de cumplir este objetivo, se han identificado y planteado los siguien
 
 * La aplicación debe contar con un modo de concentración que permita configurar un cronómetro para marcar el tiempo de trabajo destinado a cada tarea.
 * La aplicación debe permitir establecer intervalos de descanso asociados a las sesiones de concentración.
-
-_**[Incrustar aquí el enlace al video o recurso creativo que explica el problema (puede ser una historia, sketch, animación, etc.).]**_
 
 ---
 
