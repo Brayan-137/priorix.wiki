@@ -181,7 +181,10 @@ Como resultado, la incorporación de nuevas formas de planificación del tiempo,
 ---
 
 ## Implementación
+
 Describe cómo está estructurado el código. Incluye enlaces a las clases principales donde se aplican los patrones o principios.
+
+![dyas-planificador-actividades-Diagrama de Clases drawio](https://github.com/user-attachments/assets/5e88b10c-d2d8-40f1-8063-4225906af1c1)
 
 ## Análisis Técnico
 Explica cómo lograste cohesión, bajo acoplamiento y cumplimiento de los atributos de calidad.
