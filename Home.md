@@ -96,6 +96,9 @@ En conjunto, priorizar atributos como la usabilidad, la fiabilidad, la mantenibi
 
 Durante el diseño del sistema surgieron distintos problemas asociados principalmente a la necesidad de mantener la coherencia de la información entre módulos que cumplen funciones diferentes, así como a la posibilidad de adaptar el comportamiento del planificador y de los mecanismos de seguimiento sin comprometer el resto del sistema. A partir de estas necesidades se decidió incorporar ciertos patrones de diseño que permitieran resolver estos inconvenientes de forma desacoplada.
 
+![dyas-planificador-actividades-Diagrama de Clases drawio](https://github.com/user-attachments/assets/5e88b10c-d2d8-40f1-8063-4225906af1c1)
+_**Imagen del diagrama UML de clases completo.**_
+
 ---
 
 ## 4.1 Singleton
@@ -107,6 +110,7 @@ Si cada módulo encargado de actualizar el progreso pudiera acceder a instancias
 De esta manera, la utilización del patrón Singleton permite mantener una única referencia al progreso del usuario a lo largo de todo el sistema.
 
 <img width="1388" height="776" alt="image" src="https://github.com/user-attachments/assets/2abf2d88-0dbd-4fd4-b25b-a2878bad6aac" />
+_**Imagen de la implementación del patron de diseño creacional: Singleton, en la clase Pet, dentro del diagrama UML de clases.**_
 
 ---
 
@@ -125,10 +129,17 @@ Por ejemplo, dentro del planificador podían aplicarse distintos criterios de or
 Para resolver este problema se decidió encapsular estas variaciones de comportamiento en componentes independientes que pudieran intercambiarse sin alterar la lógica de los módulos que los utilizan. Así, tanto el planificador como el temporizador o el generador de estadísticas pueden modificar su funcionamiento interno sin necesidad de cambiar su estructura general.
 
 <img width="1039" height="746" alt="image" src="https://github.com/user-attachments/assets/620f5375-087a-4bc2-b694-2d583415e513" />
+_**Imagen de la implementación del patron de diseño de comportamiento: Strategy, para el planificador, dentro del diagrama UML de clases.**_
+
+---
 
 <img width="1158" height="739" alt="image" src="https://github.com/user-attachments/assets/baa1ee93-e900-49d0-97fb-8c05cb075669" />
+_**Imagen de la implementación del patron de diseño de comportamiento: Strategy, para el modo de concetración, dentro del diagrama UML de clases.**_
+
+---
 
 <img width="1798" height="758" alt="image" src="https://github.com/user-attachments/assets/aaa35020-6ec6-494e-82bb-241599b424a2" />
+_**Imagen de la implementación del patron de diseño de comportamiento: Strategy, para la generación de los histogramas, dentro del diagrama UML de clases.**_
 
 ---
 
@@ -143,6 +154,7 @@ Inicialmente, esto suponía que el módulo encargado de gestionar las actividade
 De esta forma, el sistema encargado de gestionar las actividades simplemente informa cuando ocurre una modificación relevante, permitiendo que los módulos de seguimiento o gamificación respondan de manera independiente.
 
 <img width="1191" height="732" alt="image" src="https://github.com/user-attachments/assets/803dddbe-6142-497a-b690-0e3eb95ed792" />
+_**Imagen de la implementación del patron de diseño de comportamiento: Observer, para la completitud de tareas, dentro del diagrama UML de clases.**_
 
 ---
 
@@ -153,6 +165,7 @@ Finalmente, durante el diseño de la visualización del calendario surgió la ne
 Incorporar directamente la lógica de creación de estas vistas dentro de los componentes que las utilizan habría generado dependencias innecesarias y dificultado la incorporación de nuevas formas de representación en el futuro. Por esta razón, se decidió delegar este proceso de creación a componentes especializados encargados de generar la vista adecuada según el contexto.
 
 <img width="1286" height="779" alt="image" src="https://github.com/user-attachments/assets/76fde498-200d-4725-a2e5-9b1d34cf23a9" />
+_**Imagen de la implementación del patron de diseño creacional: Facthory Method, para la creación de los diferentes estilos de visualización de las tareas, dentro del diagrama UML de clases.**_
 
 ---
 
@@ -208,7 +221,5 @@ Adicionalmente, esta distribución clara de responsabilidades también tiene un 
 
 En conjunto, estas decisiones permiten que el sistema mantenga una estructura donde se priorizan atributos de calidad como la mantenibilidad, la fiabilidad y la usabilidad, apoyándose en una alta cohesión interna de las clases y un bajo nivel de acoplamiento entre los distintos módulos, facilitando su mantenimiento, reduciendo la posibilidad de errores derivados de interacciones complejas y permitiendo su evolución sin comprometer su funcionamiento general.
 
-![dyas-planificador-actividades-Diagrama de Clases drawio](https://github.com/user-attachments/assets/5e88b10c-d2d8-40f1-8063-4225906af1c1)
-
-## Créditos y Roles
+# 7. Créditos y Roles
 Indica los integrantes del equipo y sus contribuciones principales.
