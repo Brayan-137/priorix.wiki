@@ -106,10 +106,7 @@ Si cada módulo encargado de actualizar el progreso pudiera acceder a instancias
 
 De esta manera, la utilización del patrón Singleton permite mantener una única referencia al progreso del usuario a lo largo de todo el sistema.
 
-```id="img_singleton"
-[Imagen 1 – Fragmento del diagrama UML donde se observa la clase Pet y sus relaciones 
-con los módulos Planner, Timer o DailySummary]
-```
+<img width="1388" height="776" alt="image" src="https://github.com/user-attachments/assets/2abf2d88-0dbd-4fd4-b25b-a2878bad6aac" />
 
 ---
 
@@ -127,20 +124,11 @@ Por ejemplo, dentro del planificador podían aplicarse distintos criterios de or
 
 Para resolver este problema se decidió encapsular estas variaciones de comportamiento en componentes independientes que pudieran intercambiarse sin alterar la lógica de los módulos que los utilizan. Así, tanto el planificador como el temporizador o el generador de estadísticas pueden modificar su funcionamiento interno sin necesidad de cambiar su estructura general.
 
-```id="img_strategy_plan"
-[Imagen 2 – Fragmento UML donde se observa la interfaz PlanningStrategy 
-y sus implementaciones utilizadas por Planner]
-```
+<img width="1039" height="746" alt="image" src="https://github.com/user-attachments/assets/620f5375-087a-4bc2-b694-2d583415e513" />
 
-```id="img_strategy_timer"
-[Imagen 3 – Fragmento UML donde se observa la relación entre Timer 
-y las distintas estrategias de gestión del tiempo]
-```
+<img width="1158" height="739" alt="image" src="https://github.com/user-attachments/assets/baa1ee93-e900-49d0-97fb-8c05cb075669" />
 
-```id="img_strategy_hist"
-[Imagen 4 – Fragmento UML donde se observan las estrategias asociadas 
-a la generación de histogramas de progreso]
-```
+<img width="1798" height="758" alt="image" src="https://github.com/user-attachments/assets/aaa35020-6ec6-494e-82bb-241599b424a2" />
 
 ---
 
@@ -154,10 +142,7 @@ Inicialmente, esto suponía que el módulo encargado de gestionar las actividade
 
 De esta forma, el sistema encargado de gestionar las actividades simplemente informa cuando ocurre una modificación relevante, permitiendo que los módulos de seguimiento o gamificación respondan de manera independiente.
 
-```id="img_observer"
-[Imagen 5 – Fragmento UML donde se observa la relación entre AActivity 
-y los módulos Pet y DailySummary]
-```
+<img width="1191" height="732" alt="image" src="https://github.com/user-attachments/assets/803dddbe-6142-497a-b690-0e3eb95ed792" />
 
 ---
 
@@ -167,14 +152,41 @@ Finalmente, durante el diseño de la visualización del calendario surgió la ne
 
 Incorporar directamente la lógica de creación de estas vistas dentro de los componentes que las utilizan habría generado dependencias innecesarias y dificultado la incorporación de nuevas formas de representación en el futuro. Por esta razón, se decidió delegar este proceso de creación a componentes especializados encargados de generar la vista adecuada según el contexto.
 
-```id="img_factory"
-[Imagen 6 – Fragmento UML donde se observa la jerarquía de CalendarView 
-y sus variantes de visualización]
-```
+<img width="1286" height="779" alt="image" src="https://github.com/user-attachments/assets/76fde498-200d-4725-a2e5-9b1d34cf23a9" />
 
 ---
 
-Perfecto, aquí tienes la **versión ajustada del apartado 6**, incorporando la mención al atributo de **usabilidad** de forma coherente con el análisis previo:
+# 5. Aplicación de Principios SOLID en el Sistema
+
+---
+
+## 5.1. Principio de Responsabilidad Única (SRP)
+
+Dentro del sistema, cada componente ha sido diseñado para cumplir con una única función claramente definida. La lógica encargada de gestionar la creación y el estado de las actividades académicas se encuentra separada de aquella que administra su planificación, seguimiento o representación gráfica.
+
+De igual manera, la gestión del progreso asociado a los elementos de gamificación se concentra en un único componente responsable de mantener su estado, mientras que el cálculo de estadísticas o la actualización de indicadores visuales se delega a módulos independientes que reaccionan ante los cambios en el sistema.
+
+Esta separación de responsabilidades contribuye directamente al atributo de **mantenibilidad**, ya que facilita la modificación o mejora de un componente sin afectar el resto del sistema, y al de **fiabilidad**, al reducir la probabilidad de errores derivados de responsabilidades compartidas entre módulos.
+
+---
+
+## 5.2. Principio de Abierto/Cerrado (OCP)
+
+El sistema ha sido estructurado de manera que sus funcionalidades puedan ampliarse sin necesidad de modificar el comportamiento previamente implementado. En este sentido, es posible incorporar nuevos criterios de planificación automática, nuevas métricas de seguimiento o nuevas técnicas de gestión del tiempo sin alterar los módulos existentes que utilizan estas funcionalidades.
+
+Este principio se evidencia en el funcionamiento del motor de planificación automática, el generador de estadísticas y el modo de concentración, los cuales han sido diseñados para trabajar con diferentes estrategias intercambiables.
+
+La aplicación de este principio favorece la **mantenibilidad** del sistema, al permitir su evolución sin comprometer su estabilidad, y la **escalabilidad funcional**, al facilitar la incorporación de nuevas metodologías de organización del tiempo o visualización del progreso.
+
+---
+
+## 5.3. Principio de Inversión de Dependencias (DIP)
+
+Los componentes principales del sistema dependen de abstracciones que definen comportamientos generales, en lugar de depender directamente de implementaciones específicas. Esto se evidencia en el funcionamiento del planificador de actividades, el generador de estadísticas y el temporizador del modo de concentración, cuya lógica se apoya en contratos que representan distintas estrategias de organización, cálculo o temporización.
+
+Como resultado, la incorporación de nuevas formas de planificación del tiempo, cálculo de métricas de progreso o gestión de intervalos de trabajo y descanso no requiere modificar el funcionamiento interno de estos componentes, sino únicamente proporcionar una nueva implementación que cumpla con el comportamiento esperado.
+
+Este enfoque contribuye a la **flexibilidad**, **mantenibilidad** y **portabilidad** del sistema, permitiendo su adaptación a nuevos requerimientos funcionales sin afectar la lógica principal.
 
 ---
 
