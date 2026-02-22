@@ -60,8 +60,6 @@ Con el fin de cumplir este objetivo, se han identificado y planteado los siguien
 
 ## 3. Fundamentos de Ingeniería de Software
 
-**_Explica los atributos de calidad que tu sistema prioriza (por ejemplo: mantenibilidad, escalabilidad, seguridad)._**
-
 El sistema prioriza diversos atributos de calidad con el fin de garantizar su correcto funcionamiento, facilidad de uso y capacidad de evolución a lo largo del tiempo. Entre los principales atributos considerados se encuentran:
 
 ---
@@ -90,104 +88,115 @@ Debido a que la aplicación incorpora un motor de planificación automática enc
 
 ---
 
-### 3.5. Disponibilidad
-
-La gestión de tareas académicas es especialmente importante en periodos de alta carga académica, como semanas de exámenes o entregas finales. Por ello, se prioriza que el usuario pueda acceder a su información en todo momento, incluso cuando no disponga de conexión a internet, permitiéndole consultar sus actividades y utilizar herramientas como el modo de concentración sin depender de la conectividad.
+En conjunto, priorizar atributos como la usabilidad, la fiabilidad, la mantenibilidad y el rendimiento permite que la aplicación deje de ser simplemente una agenda digital y pase a comportarse más como un asistente personal. Al combinar una interfaz intuitiva con un sistema de planificación eficiente y mecanismos de gamificación que evolucionan con el uso, el proyecto no solo ayuda a gestionar las entregas académicas, sino que también contribuye a disminuir la carga cognitiva y el estrés propios de la vida universitaria.
 
 ---
 
-### 3.6. Portabilidad
+# 4. Patrones de diseño utilizados
 
-Considerando que los estudiantes utilizan distintos dispositivos a lo largo de su rutina diaria, se prioriza que la aplicación sea accesible desde múltiples plataformas. Esto permitirá que el usuario pueda planificar sus actividades desde un computador o gestionar sus tiempos de trabajo y descanso desde un dispositivo móvil, garantizando así un acceso continuo y flexible a su planificación.
-
----
-
-En conjunto, la priorización de atributos como la usabilidad, la fiabilidad, la mantenibilidad, el rendimiento, la disponibilidad y la portabilidad busca transformar la aplicación de una simple agenda en un asistente personal robusto. Al equilibrar una interfaz intuitiva con un motor de planificación eficiente y un sistema de gamificación en constante evolución, el proyecto no solo contribuye a resolver el problema logístico de las entregas académicas, sino que también ayuda a reducir la carga cognitiva y el estrés asociados a la vida universitaria.
+Durante el diseño del sistema surgieron distintos problemas asociados principalmente a la necesidad de mantener la coherencia de la información entre módulos que cumplen funciones diferentes, así como a la posibilidad de adaptar el comportamiento del planificador y de los mecanismos de seguimiento sin comprometer el resto del sistema. A partir de estas necesidades se decidió incorporar ciertos patrones de diseño que permitieran resolver estos inconvenientes de forma desacoplada.
 
 ---
 
-## Diseño de Software
+## 4.1 Singleton
 
-* _**Principios SOLID aplicados (mínimo 3)**_
-* _**Patrones de diseño utilizados (mínimo 2)**_
-* _**Justificación de cada elección**_
-* _**Diagrama de clases UML (enlace o imagen)**_
-* _**Diagramas de casos de uso o secuencia**_
+Uno de los primeros retos identificados estaba relacionado con el sistema de gamificación implementado mediante la mascota virtual. Dado que su progreso depende de múltiples factores —como la finalización de tareas, el uso del modo de concentración o el cumplimiento de objetivos diarios—, era necesario que toda la aplicación trabajara siempre sobre el mismo estado de dicha entidad.
 
-## 4. Patrones de diseño utilizados
+Si cada módulo encargado de actualizar el progreso pudiera acceder a instancias distintas de esta mascota, podrían generarse inconsistencias en los valores de experiencia o nivel, afectando directamente el funcionamiento general del sistema. Para evitar este problema, se optó por centralizar la gestión de su estado en una única instancia accesible desde los distintos componentes encargados de registrar el avance del usuario.
 
-### 4.1. Singleton
+De esta manera, la utilización del patrón Singleton permite mantener una única referencia al progreso del usuario a lo largo de todo el sistema.
 
-El sistema incorpora un componente de gamificación representado mediante una mascota virtual, la cual debe mantenerse consistente y accesible desde distintos módulos de la aplicación, como el modo de concentración, el calendario o el sistema de estadísticas.
-
-Con el fin de garantizar que la información asociada a la experiencia, nivel o progreso de dicha mascota se conserve de manera íntegra, se requiere que exista una única instancia encargada de gestionar su estado dentro de todo el sistema. En este sentido, la implementación del patrón Singleton permite centralizar esta responsabilidad en un único objeto administrador, evitando la creación de múltiples copias que puedan generar inconsistencias o conflictos en los datos compartidos entre módulos.
+```id="img_singleton"
+[Imagen 1 – Fragmento del diagrama UML donde se observa la clase Pet y sus relaciones 
+con los módulos Planner, Timer o DailySummary]
+```
 
 ---
 
-### 4.2. Strategy
+## 4.2 Strategy
 
-Debido a la necesidad de adaptar el comportamiento del sistema a distintas preferencias de organización del tiempo y formas de visualización del progreso, se implementa el patrón Strategy con el fin de encapsular algoritmos que comparten un mismo propósito, pero difieren en su lógica interna.
+Otro de los problemas fundamentales del sistema estaba relacionado con la necesidad de adaptar el comportamiento de ciertos procesos sin tener que modificar constantemente su implementación principal. Este inconveniente se presentaba especialmente en tres situaciones distintas dentro del diagrama de clases:
 
-Este patrón se utiliza en el motor de planificación automática para permitir la aplicación de distintos criterios de organización de las actividades académicas, tales como la priorización por urgencia, la distribución uniforme de la carga de trabajo o la adaptación a la disponibilidad del usuario. De esta manera, es posible modificar dinámicamente la lógica de planificación sin afectar los componentes responsables de ejecutar este proceso.
+* La planificación automática de actividades.
+* La gestión de intervalos de trabajo y descanso dentro del modo de concentración.
+* La generación de histogramas para visualizar el progreso del usuario.
 
-Asimismo, el patrón Strategy se emplea en la generación de histogramas de progreso, permitiendo calcular y representar diferentes métricas asociadas al desempeño diario del usuario, como el porcentaje de actividades completadas, la experiencia obtenida o la continuidad de la racha de cumplimiento.
+En cada uno de estos casos, el sistema debía ejecutar una tarea específica (planificar, temporizar o representar métricas), pero existían múltiples formas válidas de hacerlo dependiendo de las preferencias del usuario o del contexto de uso.
 
-De forma similar, este enfoque permite implementar diversas técnicas de gestión del tiempo dentro del modo de concentración, tales como Pomodoro, Deep Work o Tabata, las cuales comparten un mismo objetivo pero presentan variaciones en la distribución de los periodos de trabajo y descanso.
+Por ejemplo, dentro del planificador podían aplicarse distintos criterios de organización de actividades, mientras que el temporizador debía permitir implementar diferentes técnicas de concentración. De forma similar, los histogramas encargados de representar el progreso podían variar según la métrica que se deseara visualizar.
 
-En conjunto, la utilización de este patrón favorece la extensibilidad del sistema, ya que posibilita la incorporación de nuevas estrategias de planificación, visualización o temporización sin requerir modificaciones en los módulos que dependen de estas funcionalidades.
+Para resolver este problema se decidió encapsular estas variaciones de comportamiento en componentes independientes que pudieran intercambiarse sin alterar la lógica de los módulos que los utilizan. Así, tanto el planificador como el temporizador o el generador de estadísticas pueden modificar su funcionamiento interno sin necesidad de cambiar su estructura general.
 
----
+```id="img_strategy_plan"
+[Imagen 2 – Fragmento UML donde se observa la interfaz PlanningStrategy 
+y sus implementaciones utilizadas por Planner]
+```
 
-### 4.3. Observer
+```id="img_strategy_timer"
+[Imagen 3 – Fragmento UML donde se observa la relación entre Timer 
+y las distintas estrategias de gestión del tiempo]
+```
 
-Durante el uso de la aplicación, ciertas acciones realizadas por el usuario pueden generar múltiples efectos dentro del sistema. Por ejemplo, al marcar una tarea como completada, se requiere actualizar los indicadores visuales de progreso, incrementar la experiencia de la mascota virtual y verificar la continuidad de la racha de cumplimiento de actividades.
-
-En este contexto, la implementación del patrón Observer permite que los distintos módulos interesados en estos cambios reaccionen de forma independiente ante la modificación del estado de una tarea. Así, el componente encargado de gestionar las tareas no necesita conocer directamente a los módulos de estadísticas o gamificación, sino que simplemente notifica el cambio ocurrido, permitiendo que los demás elementos suscritos respondan de manera desacoplada. Esto contribuye a mantener una arquitectura más modular y alineada con el principio de responsabilidad única.
-
----
-
-### 4.4. Factory Method
-
-La aplicación permite representar la información del calendario mediante diferentes estilos de visualización, tales como la vista diaria, semanal o mensual, así como distintos formatos de presentación, como el modo detallado o el modo de lista.
-
-Con el fin de desacoplar el proceso de creación de estos componentes visuales de su utilización dentro del sistema, se implementa el patrón Factory Method. Este permite delegar la responsabilidad de instanciación a subclases especializadas encargadas de generar el tipo de vista requerido en cada contexto, facilitando así la incorporación de nuevos estilos de visualización sin modificar la lógica principal de la aplicación.
-
----
-
-## 5. Aplicación de Principios SOLID en el Sistema
-
-### 5.1. Principio de Responsabilidad Única (SRP)
-
-Dentro del sistema, cada componente ha sido diseñado para cumplir con una única función claramente definida. Por ejemplo, la lógica encargada de gestionar la creación y el estado de las actividades académicas se encuentra separada de aquella que administra su planificación, seguimiento o representación gráfica. Esto permite que cambios en la forma en que se construyen o configuran dichas actividades no impacten directamente otros módulos relacionados con su ejecución o visualización.
-
-De igual manera, la gestión del progreso asociado a los elementos de gamificación se concentra en un único componente responsable de mantener su estado, mientras que el cálculo de estadísticas o la actualización de indicadores visuales se delega a módulos independientes que reaccionan ante los cambios en el sistema. Esta separación de responsabilidades facilita el mantenimiento del código y reduce el acoplamiento entre los distintos componentes.
+```id="img_strategy_hist"
+[Imagen 4 – Fragmento UML donde se observan las estrategias asociadas 
+a la generación de histogramas de progreso]
+```
 
 ---
 
-### 5.2. Principio de Abierto/Cerrado (OCP)
+## 4.3 Observer
 
-El sistema ha sido estructurado de manera que sus funcionalidades puedan ampliarse sin necesidad de modificar el comportamiento previamente implementado. En este sentido, es posible incorporar nuevos criterios de planificación automática, nuevas métricas de seguimiento o nuevas técnicas de gestión del tiempo sin alterar los módulos existentes que utilizan estas funcionalidades.
+A medida que se definía el comportamiento del sistema, se hizo evidente que muchas acciones realizadas por el usuario no tenían un único efecto dentro de la aplicación. Un ejemplo claro de esto ocurre cuando una actividad es marcada como completada.
 
-Esta característica resulta especialmente relevante en el motor de planificación automática, el generador de estadísticas y el modo de concentración, los cuales han sido diseñados para trabajar con diferentes estrategias intercambiables. De esta manera, el sistema puede adaptarse a nuevas metodologías de organización del tiempo o formas de visualización del progreso mediante la incorporación de nuevas implementaciones, manteniendo intacta la lógica principal que coordina su funcionamiento.
+Este evento no solo afecta el estado de la actividad en sí misma, sino que también implica actualizar los indicadores visuales del calendario, registrar información para las estadísticas diarias y modificar el progreso asociado a la mascota virtual.
+
+Inicialmente, esto suponía que el módulo encargado de gestionar las actividades debía comunicarse directamente con todos aquellos componentes que dependían de estos cambios, generando un alto nivel de acoplamiento entre ellos. Para evitar este problema, se optó por implementar un mecanismo de notificación que permitiera a los distintos módulos reaccionar ante cambios en el estado de una actividad sin necesidad de establecer dependencias directas entre ellos.
+
+De esta forma, el sistema encargado de gestionar las actividades simplemente informa cuando ocurre una modificación relevante, permitiendo que los módulos de seguimiento o gamificación respondan de manera independiente.
+
+```id="img_observer"
+[Imagen 5 – Fragmento UML donde se observa la relación entre AActivity 
+y los módulos Pet y DailySummary]
+```
 
 ---
 
-### 5.3. Principio de Inversión de Dependencias (DIP)
+## 4.4 Factory Method
 
-Los componentes principales del sistema dependen de abstracciones que definen comportamientos generales, en lugar de depender directamente de implementaciones específicas. Esto se evidencia en el funcionamiento del planificador de actividades, el generador de histogramas y el temporizador del modo de concentración, cuya lógica se apoya en contratos que representan distintas estrategias de organización, cálculo o temporización.
+Finalmente, durante el diseño de la visualización del calendario surgió la necesidad de representar la información de distintas formas, como vistas diarias, semanales o mensuales. Aunque todas estas representaciones comparten el mismo propósito, su construcción varía dependiendo del tipo de visualización requerido.
 
-Como resultado, la incorporación de nuevas formas de planificación del tiempo, cálculo de métricas de progreso o gestión de intervalos de trabajo y descanso no requiere modificar el funcionamiento interno de estos componentes, sino únicamente proporcionar una nueva implementación que cumpla con el comportamiento esperado. Este enfoque favorece la flexibilidad del sistema y facilita su evolución ante nuevos requerimientos funcionales.
+Incorporar directamente la lógica de creación de estas vistas dentro de los componentes que las utilizan habría generado dependencias innecesarias y dificultado la incorporación de nuevas formas de representación en el futuro. Por esta razón, se decidió delegar este proceso de creación a componentes especializados encargados de generar la vista adecuada según el contexto.
+
+```id="img_factory"
+[Imagen 6 – Fragmento UML donde se observa la jerarquía de CalendarView 
+y sus variantes de visualización]
+```
 
 ---
 
-## Implementación
+Perfecto, aquí tienes la **versión ajustada del apartado 6**, incorporando la mención al atributo de **usabilidad** de forma coherente con el análisis previo:
 
-Describe cómo está estructurado el código. Incluye enlaces a las clases principales donde se aplican los patrones o principios.
+---
+
+# 6. Análisis técnico del diseño propuesto
+
+Al observar el sistema en conjunto, es posible notar que muchas de las decisiones tomadas durante su diseño no solo buscaban resolver problemas funcionales inmediatos, sino también priorizar atributos de calidad como la mantenibilidady la fiabilidad, evitando que el crecimiento del sistema terminara generando dependencias innecesarias entre sus componentes.
+
+Por ejemplo, al separar claramente la representación de las actividades de su planificación, o al diferenciar los módulos encargados de gestionar el progreso del usuario de aquellos que administran el tiempo de trabajo, se logró que cada parte del sistema tuviera un propósito bastante específico. Esto impacta directamente en el atributo de mantenibilidad, ya que permite comprender con mayor facilidad el rol de cada componente dentro del sistema. A su vez, esta decisión contribuye a mantener una alta cohesión, dado que clases como AActivity, Planner, Timer, Pet o DailySummary concentran su comportamiento en torno a una única responsabilidad bien definida.
+
+Esta forma de organizar el sistema también influye en la fiabilidad, ya que al evitar que una misma clase asuma múltiples funciones, se reduce la probabilidad de errores derivados de responsabilidades mezcladas. Desde el punto de vista estructural, esto disminuye el acoplamiento funcional entre módulos que, de otro modo, tendrían que interactuar de forma más estrecha para cumplir tareas relacionadas.
+
+De manera similar, el hecho de que el planificador, el temporizador y los módulos encargados de generar histogramas trabajen con comportamientos intercambiables permite priorizar nuevamente la mantenibilidad del sistema. Gracias a esto, es posible modificar o extender la forma en que se organizan las actividades, se gestionan los intervalos de trabajo o se visualiza el progreso sin afectar el funcionamiento de las clases que dependen de estos procesos. Esta independencia reduce el acoplamiento estructural, ya que dichos componentes no están ligados a implementaciones específicas.
+
+Algo parecido ocurre con el manejo de cambios en el estado de las actividades. Cuando una tarea es completada, distintos elementos del sistema necesitan reaccionar ante este evento, como el registro de estadísticas o la actualización del progreso del usuario. Sin embargo, esta comunicación se realiza sin que exista una relación directa entre todos los módulos involucrados. Esto contribuye tanto a la fiabilidad, al asegurar que todos los componentes se mantengan sincronizados, como a la mantenibilidad, al evitar dependencias rígidas entre ellos. Desde el punto de vista del diseño, esta decisión tiene un impacto claro en la reducción del acoplamiento, ya que permite que los módulos reaccionen de forma independiente ante un mismo cambio de estado.
+
+Finalmente, al centralizar la gestión del progreso del usuario en un único componente, se prioriza la fiabilidad del sistema al garantizar que todos los módulos trabajen sobre una misma fuente de información. Esta centralización evita que distintas partes de la aplicación mantengan copias independientes del mismo estado, lo cual no solo mejora la coherencia de los datos, sino que también limita la cantidad de relaciones necesarias entre componentes, reduciendo nuevamente el acoplamiento entre ellos.
+
+Adicionalmente, esta distribución clara de responsabilidades también tiene un impacto sobre la usabilidad del sistema. Al concentrar gran parte de la interacción del usuario en la creación y configuración de las actividades, el funcionamiento general de la aplicación se simplifica, ya que el usuario únicamente necesita comprender cómo definir sus tareas para poder hacer uso efectivo del planificador, el modo de concentración o los mecanismos de seguimiento. Esta simplicidad en la funcionalidad principal reduce la carga cognitiva durante el uso de la aplicación, permitiendo que el resto de los módulos operen de forma transparente sin requerir una intervención constante por parte del usuario.
+
+En conjunto, estas decisiones permiten que el sistema mantenga una estructura donde se priorizan atributos de calidad como la mantenibilidad, la fiabilidad y la usabilidad, apoyándose en una alta cohesión interna de las clases y un bajo nivel de acoplamiento entre los distintos módulos, facilitando su mantenimiento, reduciendo la posibilidad de errores derivados de interacciones complejas y permitiendo su evolución sin comprometer su funcionamiento general.
 
 ![dyas-planificador-actividades-Diagrama de Clases drawio](https://github.com/user-attachments/assets/5e88b10c-d2d8-40f1-8063-4225906af1c1)
-
-## Análisis Técnico
-Explica cómo lograste cohesión, bajo acoplamiento y cumplimiento de los atributos de calidad.
 
 ## Créditos y Roles
 Indica los integrantes del equipo y sus contribuciones principales.
