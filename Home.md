@@ -111,7 +111,7 @@ En conjunto, priorizar atributos como la usabilidad, la fiabilidad, la mantenibi
 Durante el diseño del sistema surgieron distintos problemas asociados principalmente a la necesidad de mantener la coherencia de la información entre módulos que cumplen funciones diferentes, así como a la posibilidad de adaptar el comportamiento del planificador y de los mecanismos de seguimiento sin comprometer el resto del sistema. A partir de estas necesidades se decidió incorporar ciertos patrones de diseño que permitieran resolver estos inconvenientes de forma desacoplada.
 
 _**Imagen del diagrama UML de clases completo.**_
-![dyas-planificador-actividades-Diagrama de Clases drawio](https://github.com/user-attachments/assets/5e88b10c-d2d8-40f1-8063-4225906af1c1)
+![Diagrama de Clases](https://github.com/user-attachments/assets/b215433d-0863-4503-91a2-8158d0282359)
 
 ---
 
@@ -124,7 +124,7 @@ Si cada módulo encargado de actualizar el progreso pudiera acceder a instancias
 De esta manera, la utilización del patrón Singleton permite mantener una única referencia al progreso del usuario a lo largo de todo el sistema.
 
 _**Imagen de la implementación del patron de diseño creacional: Singleton, en la clase Pet, dentro del diagrama UML de clases.**_
-<img width="1388" height="776" alt="image" src="https://github.com/user-attachments/assets/2abf2d88-0dbd-4fd4-b25b-a2878bad6aac" />
+<img width="407" height="618" alt="image" src="https://github.com/user-attachments/assets/d9ae4fc6-d6df-43eb-ac6e-8d02299ab4f9" />
 
 ---
 
@@ -143,17 +143,17 @@ Por ejemplo, dentro del planificador podían aplicarse distintos criterios de or
 Para resolver este problema se decidió encapsular estas variaciones de comportamiento en componentes independientes que pudieran intercambiarse sin alterar la lógica de los módulos que los utilizan. Así, tanto el planificador como el temporizador o el generador de estadísticas pueden modificar su funcionamiento interno sin necesidad de cambiar su estructura general.
 
 _**Imagen de la implementación del patron de diseño de comportamiento: Strategy, para el planificador, dentro del diagrama UML de clases.**_
-<img width="1039" height="746" alt="image" src="https://github.com/user-attachments/assets/620f5375-087a-4bc2-b694-2d583415e513" />
+<img width="1032" height="737" alt="image" src="https://github.com/user-attachments/assets/193b159e-cd53-4925-9311-738078c74d3e" />
 
 ---
 
 _**Imagen de la implementación del patron de diseño de comportamiento: Strategy, para el modo de concetración, dentro del diagrama UML de clases.**_
-<img width="1158" height="739" alt="image" src="https://github.com/user-attachments/assets/baa1ee93-e900-49d0-97fb-8c05cb075669" />
+<img width="1201" height="764" alt="image" src="https://github.com/user-attachments/assets/596abcab-ff73-45fb-958d-466a13362c27" />
 
 ---
 
 _**Imagen de la implementación del patron de diseño de comportamiento: Strategy, para la generación de los histogramas, dentro del diagrama UML de clases.**_
-<img width="1798" height="758" alt="image" src="https://github.com/user-attachments/assets/aaa35020-6ec6-494e-82bb-241599b424a2" />
+<img width="1832" height="780" alt="image" src="https://github.com/user-attachments/assets/c638f610-8b8e-4e0e-b00b-4d6e617f8604" />
 
 ---
 
@@ -168,7 +168,7 @@ Inicialmente, esto suponía que el módulo encargado de gestionar las actividade
 De esta forma, el sistema encargado de gestionar las actividades simplemente informa cuando ocurre una modificación relevante, permitiendo que los módulos de seguimiento o gamificación respondan de manera independiente.
 
 _**Imagen de la implementación del patron de diseño de comportamiento: Observer, para la completitud de tareas, dentro del diagrama UML de clases.**_
-<img width="1191" height="732" alt="image" src="https://github.com/user-attachments/assets/803dddbe-6142-497a-b690-0e3eb95ed792" />
+<img width="1189" height="782" alt="image" src="https://github.com/user-attachments/assets/e277d419-9353-4063-a624-e90be4bfcb75" />
 
 ---
 
@@ -179,7 +179,7 @@ Finalmente, durante el diseño de la visualización del calendario surgió la ne
 Incorporar directamente la lógica de creación de estas vistas dentro de los componentes que las utilizan habría generado dependencias innecesarias y dificultado la incorporación de nuevas formas de representación en el futuro. Por esta razón, se decidió delegar este proceso de creación a componentes especializados encargados de generar la vista adecuada según el contexto.
 
 _**Imagen de la implementación del patron de diseño creacional: Facthory Method, para la creación de los diferentes estilos de visualización de las tareas, dentro del diagrama UML de clases.**_
-<img width="1286" height="779" alt="image" src="https://github.com/user-attachments/assets/76fde498-200d-4725-a2e5-9b1d34cf23a9" />
+<img width="1507" height="755" alt="image" src="https://github.com/user-attachments/assets/ea8084b1-d2fe-4e14-bca4-b2f8df8f8dea" />
 
 ---
 
