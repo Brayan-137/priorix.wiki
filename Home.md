@@ -1,5 +1,11 @@
 # Proyecto de Diseño de Software – Corte Uno
 
+### Introducción
+
+Este proyecto fue realizado por **Yuly Dayana Rodriguez Salcedo, Juan David Sanchez Roldan y Brayan Presiga Sepulveda** de la carrera de Ingeniería Informática de la Universidad de La Sabana para la asignatura de Diseño y Arquitectura de Software. El objetivo principal es poner en práctica y fortalecer la comprensión de conceptos fundamentales, tales como los atributos de calidad, los principios SOLID, los patrones de diseño, la cohesión y el acoplamiento. Esto se logra a través del planteamiento y desarrollo de una solución a una problemática identificada por los estudiantes, la cual se resuelve mediante la creación de un programa informático.
+
+---
+
 ## 1. Presentación del Problema
 
 La vida universitaria suele implicar la acumulación de trabajos y entregas en fechas cercanas, lo que dificulta una adecuada gestión del tiempo y puede afectar el rendimiento académico y el bienestar de los estudiantes. Este proyecto busca abordar esta problemática mediante una aplicación que simplifique la planificación y organización del tiempo destinado a tareas académicas, permitiendo distribuir de manera más eficiente las cargas de trabajo, así como incentivar una constancia en el seguimiento de estos horarios.
