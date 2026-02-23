@@ -16,7 +16,7 @@ Con el fin de cumplir este objetivo, se han identificado y planteado los siguien
 
 ---
 
-## 2. Requerimientos Funcionales
+## 2. Requerimientos Funcionales y Diagrama de Casos de Uso
 
 ### 2.1. Gestión de eventos y tareas
 
@@ -63,6 +63,14 @@ Con el fin de cumplir este objetivo, se han identificado y planteado los siguien
 * La aplicación debe permitir establecer intervalos de descanso asociados a las sesiones de concentración.
 
 ---
+
+### 2.5. Diagrama de Casos de Uso
+
+Finalmente, antes de comenzar con el diseño se construye un diagrama de casos de uso para finalizar la etapa de comprensión de la solución que se buscaba implementar.
+
+_**Imagen del diagrama UML de casos de uso.**_
+![Diagrama de Casos de Uso](https://github.com/user-attachments/assets/1a20b1d3-a316-489a-b34f-bb5d9ec24f10)
+
 
 ## 3. Fundamentos de Ingeniería de Software
 
