@@ -1,4 +1,4 @@
-# Proyecto de Diseño de Software – Corte Uno
+# Proyecto de Diseño y Arquitectura de Software – Corte Uno
 
 ### Introducción
 
