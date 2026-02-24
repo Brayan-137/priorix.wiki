@@ -1,4 +1,4 @@
-# Proyecto de Diseño y Arquitectura de Software – Corte Uno
+# Priorix - Proyecto de Diseño y Arquitectura de Software
 
 ### Introducción
 
@@ -71,6 +71,7 @@ A continuación, se construye un diagrama de casos de uso para, junto al prototi
 _**Imagen del diagrama UML de casos de uso.**_
 ![Diagrama de Casos de Uso](https://github.com/user-attachments/assets/1a20b1d3-a316-489a-b34f-bb5d9ec24f10)
 
+---
 
 ### 2.6. Prototipo en Figma
 
